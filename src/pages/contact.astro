@@ -20,12 +20,20 @@ import { site } from '../site.config.js';
             <p class="card__desc">私訊最快，日常也都在這裡</p>
           </div>
         </a>
-        <a class="card" href={site.social.facebook} target="_blank" rel="noopener">
+        <a class="card" href={site.messenger} target="_blank" rel="noopener">
           <div class="card__body">
-            <h3 class="card__title">Facebook</h3>
-            <p class="card__desc">追蹤我的魔方日常</p>
+            <h3 class="card__title">Messenger</h3>
+            <p class="card__desc">用 Facebook 私訊我</p>
           </div>
         </a>
+        {site.line && (
+          <a class="card" href={site.line} target="_blank" rel="noopener">
+            <div class="card__body">
+              <h3 class="card__title">LINE</h3>
+              <p class="card__desc">加我好友、直接聊聊</p>
+            </div>
+          </a>
+        )}
         <a class="card" href={site.social.youtube} target="_blank" rel="noopener">
           <div class="card__body">
             <h3 class="card__title">YouTube</h3>
@@ -34,20 +42,30 @@ import { site } from '../site.config.js';
         </a>
       </div>
 
+      <div class="card" style="margin-top:28px;">
+        <div class="card__body">
+          <h3 class="card__title" style="font-size:1.3rem;">預約課程請提供</h3>
+          <p style="color:var(--muted); margin-bottom:12px;">私訊我時，記得告訴我這 3 件事，方便我安排：</p>
+          <ol style="margin:0 0 20px; padding-left:1.4em; color:var(--muted);">
+            <li>上課人數</li>
+            <li>上課地點（縣市／區域）</li>
+            <li>小朋友的程度與學習的期望</li>
+          </ol>
+          <div style="display:flex; gap:12px; flex-wrap:wrap;">
+            <a class="btn btn-primary" href={site.social.instagram} target="_blank" rel="noopener">IG 私訊報名</a>
+            <a class="btn btn-outline" href={site.messenger} target="_blank" rel="noopener">Messenger 私訊</a>
+            {site.line && (
+              <a class="btn btn-outline" href={site.line} target="_blank" rel="noopener">LINE 報名</a>
+            )}
+          </div>
+        </div>
+      </div>
+
       {site.email && (
         <p style="text-align:center; margin-top:28px;">
           或寄 Email：<a href={`mailto:${site.email}`}>{site.email}</a>
         </p>
       )}
-
-      <div class="cta" style="margin-top:32px;">
-        <h2>想直接預約課程？</h2>
-        <p>填寫報名表或 IG 私訊我，我會盡快回覆。</p>
-        <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
-          <a class="btn btn-primary" href={site.courseSignupUrl} target="_blank" rel="noopener">填寫報名表</a>
-          <a class="btn btn-ghost" href={site.social.instagram} target="_blank" rel="noopener">IG 私訊</a>
-        </div>
-      </div>
     </div>
   </section>
 </BaseLayout>

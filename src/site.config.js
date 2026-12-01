@@ -31,8 +31,9 @@ export const site = {
   // WCA 官方選手頁（會顯示在「關於我」）
   wca: "https://www.worldcubeassociation.org/persons/2016LIUY05",
 
-  // 課程報名連結（Google 表單網址，之後可換）
-  courseSignupUrl: "https://forms.gle/你的表單",
+  // 報名／聯絡管道（用私訊收報名，不用表單）
+  messenger: "https://m.me/cube.ve.7",
+  line: "https://line.me/ti/p/VjeW4ZP0Zv",
 
   // 贊助連結（沒有的先留空字串 ""）
   donation: {

@@ -25,7 +25,7 @@ const prices = [
   <section class="page-head">
     <div class="container">
       <h1>課程</h1>
-      <p>到府教學，依人數計價。從零基礎到想變快，都可以依你的程度調整。</p>
+      <p>到府教學，依人數計價。適合小朋友與大人，從零基礎到想變快都可以。</p>
     </div>
   </section>
 
@@ -78,12 +78,22 @@ const prices = [
         💡 以上為參考價，實際費用與可預約時段會依地點與人數調整，報名前先私訊確認最準。
       </div>
 
-      <div class="cta" style="margin-top:32px;">
-        <h2>想預約上課？</h2>
-        <p>填寫報名表，或直接私訊我的 Instagram，我會盡快回覆你。</p>
-        <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
-          <a class="btn btn-primary" href={site.courseSignupUrl} target="_blank" rel="noopener">填寫報名表</a>
-          <a class="btn btn-ghost" href={site.social.instagram} target="_blank" rel="noopener">Instagram 私訊</a>
+      <div class="card" style="margin-top:32px;">
+        <div class="card__body">
+          <h3 class="card__title" style="font-size:1.3rem;">預約方式</h3>
+          <p style="color:var(--muted); margin-bottom:12px;">直接私訊我報名，記得提供以下資訊，我會盡快回覆你：</p>
+          <ol style="margin:0 0 20px; padding-left:1.4em; color:var(--muted);">
+            <li>上課人數</li>
+            <li>上課地點（縣市／區域）</li>
+            <li>小朋友的程度與學習的期望</li>
+          </ol>
+          <div style="display:flex; gap:12px; flex-wrap:wrap;">
+            <a class="btn btn-primary" href={site.social.instagram} target="_blank" rel="noopener">IG 私訊報名</a>
+            <a class="btn btn-outline" href={site.messenger} target="_blank" rel="noopener">Messenger 私訊</a>
+            {site.line && (
+              <a class="btn btn-outline" href={site.line} target="_blank" rel="noopener">LINE 報名</a>
+            )}
+          </div>
         </div>
       </div>
     </div>
