@@ -1,0 +1,48 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import YouTubeEmbed from '../../components/YouTubeEmbed.astro';
+import { getCollection } from 'astro:content';
+
+export async function getStaticPaths() {
+  const lessons = await getCollection('lessons');
+  return lessons
+    .filter((l) => !l.data.draft)
+    .map((lesson) => ({ params: { slug: lesson.slug }, props: { lesson } }));
+}
+
+const { lesson } = Astro.props;
+const { Content } = await lesson.render();
+const { title, date, level, category, description, youtube, duration, tags } = lesson.data;
+const d = new Date(date);
+const dateStr = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+---
+
+<BaseLayout title={title} description={description}>
+  <article class="article">
+    <div class="container-narrow">
+      <a class="back" href="/lessons/">← 回免費教學</a>
+      <header class="article__head">
+        <div class="article__meta">
+          <span class="badge">{level}</span>
+          <span class="badge">{category}</span>
+          {duration && <span>{duration}</span>}
+          <time datetime={d.toISOString()}>{dateStr}</time>
+        </div>
+        <h1>{title}</h1>
+        {tags.length > 0 && (
+          <div class="tags">{tags.map((t) => <span class="tag">#{t}</span>)}</div>
+        )}
+      </header>
+
+      <YouTubeEmbed id={youtube} title={title} />
+
+      <div class="prose"><Content /></div>
+
+      <div class="cta" style="margin-top:40px;">
+        <h2>看懂了嗎？還是想學得更快？</h2>
+        <p>免費教學幫你打底，一對一課程幫你對症下藥、少走冤枉路。</p>
+        <a class="btn btn-primary" href="/courses/">了解課程</a>
+      </div>
+    </div>
+  </article>
+</BaseLayout>

@@ -1,0 +1,91 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../site.config.js';
+
+const prices = [
+  {
+    people: '1 人',
+    price: '700',
+    note: '一對一，針對你的卡點直接指導',
+  },
+  {
+    people: '2 人',
+    price: '900',
+    note: '朋友／兄弟姊妹一起學，分攤更划算',
+  },
+  {
+    people: '3 人',
+    price: '1200',
+    note: '小班教學，適合家庭或同學揪團',
+  },
+];
+---
+
+<BaseLayout title="課程">
+  <section class="page-head">
+    <div class="container">
+      <h1>課程</h1>
+      <p>到府教學，依人數計價。從零基礎到想變快，都可以依你的程度調整。</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section__head">
+        <span class="section__kicker">到府課程</span>
+        <h2 class="section__title">到你家附近，帶你玩轉魔方</h2>
+        <p class="section__sub">每堂課以 1 小時為單位，人數越多單價越划算。</p>
+      </div>
+
+      <div class="grid grid--3">
+        {prices.map((p) => (
+          <div class="card">
+            <div class="card__body" style="text-align:center;">
+              <h3 class="card__title" style="font-size:1.1rem;">{p.people}</h3>
+              <p style="font-size:2.4rem; font-weight:900; margin:12px 0 4px;">
+                ${p.price}<span style="font-size:1rem; font-weight:500; color:var(--muted);"> / 小時</span>
+              </p>
+              <p class="card__desc">{p.note}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <div class="grid grid--2" style="margin-top:32px;">
+        <div class="card">
+          <div class="card__body">
+            <h3 class="card__title">課程內容</h3>
+            <ul style="margin:0; padding-left:1.2em; color:var(--muted);">
+              <li>零基礎：學會完成第一顆 3x3</li>
+              <li>進階：速解、斜轉（Skewb）專項</li>
+              <li>可依程度與目標客製</li>
+            </ul>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card__body">
+            <h3 class="card__title">上課方式</h3>
+            <ul style="margin:0; padding-left:1.2em; color:var(--muted);">
+              <li>到府教學（地點請先私訊討論）</li>
+              <li>每小時為單位，可預約多堂</li>
+              <li>請自備魔方（沒有的話可先詢問）</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="note" style="margin-top:32px;">
+        💡 以上為參考價，實際費用與可預約時段會依地點與人數調整，報名前先私訊確認最準。
+      </div>
+
+      <div class="cta" style="margin-top:32px;">
+        <h2>想預約上課？</h2>
+        <p>填寫報名表，或直接私訊我的 Instagram，我會盡快回覆你。</p>
+        <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
+          <a class="btn btn-primary" href={site.courseSignupUrl} target="_blank" rel="noopener">填寫報名表</a>
+          <a class="btn btn-ghost" href={site.social.instagram} target="_blank" rel="noopener">Instagram 私訊</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

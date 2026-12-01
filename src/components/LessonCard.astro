@@ -1,0 +1,23 @@
+---
+interface Props {
+  lesson: any;
+}
+
+const { lesson } = Astro.props;
+const { title, level, category, description, youtube } = lesson.data;
+const thumb = `https://i.ytimg.com/vi/${youtube}/hqdefault.jpg`;
+---
+
+<a class="card lesson-card" href={`/lessons/${lesson.slug}/`}>
+  <div class="lesson-card__thumb" style={`background-image:url('${thumb}')`}>
+    <span class="lesson-card__play"><span aria-hidden="true">▶</span></span>
+    <span class="badge lesson-card__level">{level}</span>
+  </div>
+  <div class="card__body">
+    <div class="card__meta">
+      <span class="badge">{category}</span>
+    </div>
+    <h3 class="card__title">{title}</h3>
+    <p class="card__desc">{description}</p>
+  </div>
+</a>

@@ -1,0 +1,77 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import LessonCard from '../components/LessonCard.astro';
+import PostCard from '../components/PostCard.astro';
+import { getCollection } from 'astro:content';
+import { site } from '../site.config.js';
+
+const lessons = (await getCollection('lessons'))
+  .filter((l) => !l.data.draft)
+  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
+  .slice(0, 3);
+
+const posts = (await getCollection('posts'))
+  .filter((p) => !p.data.draft)
+  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
+  .slice(0, 3);
+---
+
+<BaseLayout>
+  <section class="hero">
+    <div class="container">
+      <h1 class="hero__title">{site.tagline}</h1>
+      <p class="hero__sub">{site.description}</p>
+      <div class="hero__actions">
+        <a class="btn btn-light" href="/lessons/">免費教學影片</a>
+        <a class="btn btn-ghost" href="/courses/">預約課程</a>
+      </div>
+      <div class="hero__meta">
+        <span class="badge">3x3 平均 9.58 秒</span>
+        <span class="badge">斜轉平均 2.91 秒</span>
+        <span class="badge">WCA 13 面獎牌</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section__head">
+        <span class="section__kicker">免費教學</span>
+        <h2 class="section__title">最新教學影片</h2>
+        <p class="section__sub">每支影片都附文字重點，看不懂就來找我上課。</p>
+      </div>
+      <div class="grid grid--3">
+        {lessons.map((lesson) => <LessonCard lesson={lesson} />)}
+      </div>
+      <div style="text-align:center; margin-top:28px;">
+        <a class="btn btn-outline" href="/lessons/">看全部教學</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="container">
+      <div class="section__head">
+        <span class="section__kicker">比賽紀錄</span>
+        <h2 class="section__title">最近的心得與復盤</h2>
+        <p class="section__sub">選手的心路歷程與比賽復盤，都在這裡。</p>
+      </div>
+      <div class="grid grid--3">
+        {posts.map((post) => <PostCard post={post} />)}
+      </div>
+      <div style="text-align:center; margin-top:28px;">
+        <a class="btn btn-outline" href="/blog/">看全部紀錄</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="cta">
+        <h2>想學得更快、更系統化？</h2>
+        <p>影片只是開頭，真正的進步來自「對症下藥」的指導。不管是初學者還是想突破瓶頸的選手，歡迎來找我上課。</p>
+        <a class="btn btn-primary" href="/courses/">了解課程</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,43 @@
+---
+import { site } from '../site.config.js';
+
+const nav = [
+  { href: '/', label: '首頁' },
+  { href: '/about/', label: '關於我' },
+  { href: '/blog/', label: '比賽紀錄' },
+  { href: '/lessons/', label: '免費教學' },
+  { href: '/courses/', label: '課程' },
+  { href: '/support/', label: '贊助' },
+  { href: '/contact/', label: '聯絡' },
+];
+---
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="logo" href="/">
+      <span class="logo__cube" aria-hidden="true"></span>
+      <span class="logo__text">{site.name}</span>
+    </a>
+    <button
+      class="nav-toggle"
+      type="button"
+      aria-expanded="false"
+      aria-controls="site-nav"
+      aria-label="開啟選單"
+    >
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="site-nav" class="site-nav">
+      {nav.map((item) => <a class="site-nav__link" href={item.href}>{item.label}</a>)}
+    </nav>
+  </div>
+</header>
+
+<script>
+  const btn = document.querySelector('.nav-toggle');
+  const navEl = document.getElementById('site-nav');
+  btn?.addEventListener('click', () => {
+    const open = navEl.classList.toggle('open');
+    btn.setAttribute('aria-expanded', String(open));
+  });
+</script>

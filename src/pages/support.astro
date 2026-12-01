@@ -1,0 +1,44 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../site.config.js';
+---
+
+<BaseLayout title="支持我">
+  <section class="page-head">
+    <div class="container">
+      <h1>支持我</h1>
+      <p>如果這些免費教學對你有幫助，歡迎用一杯飲料的錢支持我，讓我繼續做下去。</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section__head">
+        <span class="section__kicker">小額贊助</span>
+        <h2 class="section__title">你的支持，讓我走得更遠</h2>
+        <p class="section__sub">
+          贊助的用途：比賽交通與報名費、練習用魔方、錄製與剪輯教學影片的器材等。
+        </p>
+      </div>
+
+      <div class="card" style="max-width:520px; margin:0 auto; text-align:center;">
+        <div class="card__body" style="padding:36px 24px;">
+          <p style="font-size:3rem; margin:0;">☕</p>
+          <h3 class="card__title" style="font-size:1.4rem; margin-top:8px;">請我喝一杯</h3>
+          <p class="card__desc" style="margin-bottom:20px;">
+            透過 Ko-fi 用小額贊助支持我，金額隨喜，非常感謝。
+          </p>
+          {site.donation.koFi ? (
+            <a class="btn btn-primary" href={site.donation.koFi} target="_blank" rel="noopener">前往 Ko-fi 贊助</a>
+          ) : (
+            <span style="color:var(--muted); font-size:.9rem;">（即將開放）</span>
+          )}
+        </div>
+      </div>
+
+      <div class="note" style="margin-top:32px; max-width:520px; margin-left:auto; margin-right:auto;">
+        🙏 無論金額大小都很感謝。你也可以用「分享我的教學給需要的人」來支持我，這同樣重要！
+      </div>
+    </div>
+  </section>
+</BaseLayout>

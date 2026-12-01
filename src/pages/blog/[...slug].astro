@@ -1,0 +1,36 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('posts');
+  return posts
+    .filter((p) => !p.data.draft)
+    .map((post) => ({ params: { slug: post.slug }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const { Content } = await post.render();
+const { title, date, category, description, tags } = post.data;
+const d = new Date(date);
+const dateStr = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+---
+
+<BaseLayout title={title} description={description}>
+  <article class="article">
+    <div class="container-narrow">
+      <a class="back" href="/blog/">← 回比賽紀錄</a>
+      <header class="article__head">
+        <div class="article__meta">
+          <span class="badge">{category}</span>
+          <time datetime={d.toISOString()}>{dateStr}</time>
+        </div>
+        <h1>{title}</h1>
+        {tags.length > 0 && (
+          <div class="tags">{tags.map((t) => <span class="tag">#{t}</span>)}</div>
+        )}
+      </header>
+      <div class="prose"><Content /></div>
+    </div>
+  </article>
+</BaseLayout>

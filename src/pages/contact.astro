@@ -1,0 +1,53 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../site.config.js';
+---
+
+<BaseLayout title="聯絡我">
+  <section class="page-head">
+    <div class="container">
+      <h1>聯絡我</h1>
+      <p>想上課、合作、或只是想聊聊魔方，都可以透過下面的方式找到我。</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-narrow">
+      <div class="grid grid--3">
+        <a class="card" href={site.social.instagram} target="_blank" rel="noopener">
+          <div class="card__body">
+            <h3 class="card__title">Instagram</h3>
+            <p class="card__desc">私訊最快，日常也都在這裡</p>
+          </div>
+        </a>
+        <a class="card" href={site.social.facebook} target="_blank" rel="noopener">
+          <div class="card__body">
+            <h3 class="card__title">Facebook</h3>
+            <p class="card__desc">追蹤我的魔方日常</p>
+          </div>
+        </a>
+        <a class="card" href={site.social.youtube} target="_blank" rel="noopener">
+          <div class="card__body">
+            <h3 class="card__title">YouTube</h3>
+            <p class="card__desc">看我的教學影片</p>
+          </div>
+        </a>
+      </div>
+
+      {site.email && (
+        <p style="text-align:center; margin-top:28px;">
+          或寄 Email：<a href={`mailto:${site.email}`}>{site.email}</a>
+        </p>
+      )}
+
+      <div class="cta" style="margin-top:32px;">
+        <h2>想直接預約課程？</h2>
+        <p>填寫報名表或 IG 私訊我，我會盡快回覆。</p>
+        <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
+          <a class="btn btn-primary" href={site.courseSignupUrl} target="_blank" rel="noopener">填寫報名表</a>
+          <a class="btn btn-ghost" href={site.social.instagram} target="_blank" rel="noopener">IG 私訊</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

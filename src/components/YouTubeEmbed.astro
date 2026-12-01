@@ -1,0 +1,43 @@
+---
+interface Props {
+  id: string;
+  title?: string;
+}
+
+const { id, title = '播放影片' } = Astro.props;
+const thumb = `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
+---
+
+<div class="video" data-id={id}>
+  <button
+    type="button"
+    class="video__thumb"
+    style={`background-image:url('${thumb}')`}
+    aria-label={`播放影片：${title}`}
+  >
+    <span class="video__play"><span aria-hidden="true">▶</span></span>
+  </button>
+</div>
+
+<script>
+  // 點擊才載入 YouTube iframe，加快網頁速度（也較保護隱私）
+  document.querySelectorAll('.video').forEach((v) => {
+    const btn = v.querySelector('.video__thumb');
+    btn?.addEventListener(
+      'click',
+      () => {
+        const id = v.dataset.id;
+        const iframe = document.createElement('iframe');
+        iframe.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`;
+        iframe.title = btn.getAttribute('aria-label') || 'YouTube 影片';
+        iframe.setAttribute(
+          'allow',
+          'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture'
+        );
+        iframe.allowFullscreen = true;
+        v.replaceChildren(iframe);
+      },
+      { once: true }
+    );
+  });
+</script>

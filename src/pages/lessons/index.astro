@@ -1,0 +1,65 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import LessonCard from '../../components/LessonCard.astro';
+import { getCollection } from 'astro:content';
+
+const lessons = (await getCollection('lessons'))
+  .filter((l) => !l.data.draft)
+  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+
+const levels = ['全部', '初階', '中階', '進階'];
+---
+
+<BaseLayout title="免費教學">
+  <section class="page-head">
+    <div class="container">
+      <h1>免費教學</h1>
+      <p>每一支影片都附上文字重點，讓你可以邊看邊學。看不懂的地方，歡迎來找我上課。</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="filters" id="filters">
+        {levels.map((lv) => (
+          <button class={lv === '全部' ? 'filter active' : 'filter'} type="button" data-level={lv}>
+            {lv}
+          </button>
+        ))}
+      </div>
+
+      <div class="grid grid--3" id="lesson-grid">
+        {lessons.map((lesson) => (
+          <div class="lesson-item" data-level={lesson.data.level}>
+            <LessonCard lesson={lesson} />
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="container">
+      <div class="cta">
+        <h2>影片看完了，還是不會轉？</h2>
+        <p>文字與影片能幫你入門，但每個人的卡點不同。一對一指導能讓你在最短時間內突破。</p>
+        <a class="btn btn-primary" href="/courses/">預約課程</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const filters = document.getElementById('filters');
+  const items = document.querySelectorAll('.lesson-item');
+  filters?.addEventListener('click', (e) => {
+    const btn = e.target.closest('.filter');
+    if (!btn) return;
+    filters.querySelectorAll('.filter').forEach((b) => b.classList.remove('active'));
+    btn.classList.add('active');
+    const level = btn.dataset.level;
+    items.forEach((it) => {
+      it.style.display = level === '全部' || it.dataset.level === level ? '' : 'none';
+    });
+  });
+</script>

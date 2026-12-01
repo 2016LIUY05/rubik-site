@@ -1,0 +1,30 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PostCard from '../../components/PostCard.astro';
+import { getCollection } from 'astro:content';
+
+const posts = (await getCollection('posts'))
+  .filter((p) => !p.data.draft)
+  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+---
+
+<BaseLayout title="比賽紀錄">
+  <section class="page-head">
+    <div class="container">
+      <h1>比賽紀錄</h1>
+      <p>我的參賽紀錄、復盤與練方塊心得。</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      {posts.length === 0 ? (
+        <p style="text-align:center; color:var(--muted);">還沒有文章，敬請期待！</p>
+      ) : (
+        <div class="grid grid--3">
+          {posts.map((post) => <PostCard post={post} />)}
+        </div>
+      )}
+    </div>
+  </section>
+</BaseLayout>
