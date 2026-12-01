@@ -49,21 +49,23 @@ const posts = (await getCollection('posts'))
     </div>
   </section>
 
-  <section class="section section--alt">
-    <div class="container">
-      <div class="section__head">
-        <span class="section__kicker">比賽紀錄</span>
-        <h2 class="section__title">最近的心得與復盤</h2>
-        <p class="section__sub">選手的心路歷程與比賽復盤，都在這裡。</p>
+  {posts.length > 0 && (
+    <section class="section section--alt">
+      <div class="container">
+        <div class="section__head">
+          <span class="section__kicker">比賽紀錄</span>
+          <h2 class="section__title">最近的心得與復盤</h2>
+          <p class="section__sub">選手的心路歷程與比賽復盤，都在這裡。</p>
+        </div>
+        <div class="grid grid--3">
+          {posts.map((post) => <PostCard post={post} />)}
+        </div>
+        <div style="text-align:center; margin-top:28px;">
+          <a class="btn btn-outline" href="/blog/">看全部紀錄</a>
+        </div>
       </div>
-      <div class="grid grid--3">
-        {posts.map((post) => <PostCard post={post} />)}
-      </div>
-      <div style="text-align:center; margin-top:28px;">
-        <a class="btn btn-outline" href="/blog/">看全部紀錄</a>
-      </div>
-    </div>
-  </section>
+    </section>
+  )}
 
   <section class="section">
     <div class="container">

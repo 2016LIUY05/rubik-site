@@ -4,6 +4,7 @@ description: "這是一篇比賽紀錄範例。請複製這個檔案、改成你
 date: "2025-12-01"
 category: "比賽紀錄"
 tags: ["3x3", "公開賽", "復盤"]
+draft: true
 ---
 
 <!--
