@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 
 # 正式上線後，把下面的網域改成你自己的網域
-Sitemap: https://rubik-site.netlify.app/sitemap-index.xml
+Sitemap: https://lyfcube.com/sitemap-index.xml

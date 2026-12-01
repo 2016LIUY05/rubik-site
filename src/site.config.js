@@ -5,8 +5,8 @@
 // ============================================================
 
 export const site = {
-  // 正式上線後，改成你的網域，例如 "https://yourname.com"（結尾不要斜線）
-  url: "https://rubik-site.netlify.app",
+  // 正式網域
+  url: "https://lyfcube.com",
 
   // 你的名字 / 品牌名稱（顯示在標題、頁首、頁尾、SEO）
   name: "語芳",
