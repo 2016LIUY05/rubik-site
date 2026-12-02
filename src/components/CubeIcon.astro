@@ -1,0 +1,21 @@
+---
+interface Props {
+  color?: string;
+  size?: number;
+}
+
+const { color = '#ff5a1f', size = 108 } = Astro.props;
+---
+
+<svg
+  class="cube-icon"
+  width={size}
+  height={size}
+  viewBox="0 0 100 100"
+  style={`--cube-color:${color};`}
+  aria-hidden="true"
+>
+  <polygon class="cube-icon__top" points="50,8 92,30 50,52 8,30" />
+  <polygon class="cube-icon__left" points="8,30 50,52 50,94 8,72" />
+  <polygon class="cube-icon__right" points="92,30 50,52 50,94 92,72" />
+</svg>

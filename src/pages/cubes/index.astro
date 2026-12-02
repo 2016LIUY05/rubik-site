@@ -1,0 +1,80 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CubeIcon from '../../components/CubeIcon.astro';
+import { cubes } from '../../data/cubes.js';
+
+const levels = ['全部', '入門', '進階', '高階'];
+---
+
+<BaseLayout title="方塊圖鑑">
+  <section class="page-head">
+    <div class="container">
+      <h1>方塊圖鑑</h1>
+      <p>不知道要從哪一顆開始？這裡整理常見方塊的難度與前置條件，幫你找到最適合的那一顆。</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="filters" id="cube-filters">
+        {levels.map((lv) => (
+          <button class={lv === '全部' ? 'filter active' : 'filter'} type="button" data-level={lv}>
+            {lv}
+          </button>
+        ))}
+      </div>
+
+      <div class="grid grid--3" id="cube-grid">
+        {cubes.map((cube) => (
+          <div class="cube-item" data-level={cube.difficulty}>
+            <div class="card cube-card">
+              <div class="cube-card__visual">
+                {cube.image ? (
+                  <img
+                    src={cube.image}
+                    alt={cube.name}
+                    loading="lazy"
+                    width="120"
+                    height="120"
+                  />
+                ) : (
+                  <CubeIcon color={cube.color} />
+                )}
+              </div>
+              <div class="card__body">
+                <div class="card__meta">
+                  <span class="badge">{cube.difficulty}</span>
+                </div>
+                <h3 class="card__title">{cube.name}</h3>
+                <p class="card__desc">{cube.description}</p>
+                <p class="cube-card__req"><span>前置：</span>{cube.prerequisite}</p>
+                {cube.lesson && (
+                  <a class="cube-card__link" href={`/lessons/${cube.lesson}/`}>看教學影片 →</a>
+                )}
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <div class="note" style="margin-top:32px;">
+        💡 不確定要學哪一顆？直接私訊我，告訴我你的目標，我幫你挑最適合的入門方塊。
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const filters = document.getElementById('cube-filters');
+  const items = document.querySelectorAll('#cube-grid .cube-item');
+  filters?.addEventListener('click', (e) => {
+    const btn = e.target.closest('.filter');
+    if (!btn) return;
+    filters.querySelectorAll('.filter').forEach((b) => b.classList.remove('active'));
+    btn.classList.add('active');
+    const level = btn.dataset.level;
+    items.forEach((it) => {
+      it.style.display = level === '全部' || it.dataset.level === level ? '' : 'none';
+    });
+  });
+</script>

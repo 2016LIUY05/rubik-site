@@ -790,3 +790,47 @@ p {
   font-size: 0.94rem;
   margin: 1.4em 0;
 }
+
+/* ---------- 方塊圖鑑 ---------- */
+.cube-card__visual {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 34px 0 28px;
+  background: linear-gradient(180deg, #f8f9fb, #eef1f6);
+}
+
+.cube-icon {
+  display: block;
+  filter: drop-shadow(0 10px 16px rgba(20, 24, 40, 0.18));
+}
+
+.cube-icon__top {
+  fill: var(--cube-color, #ff5a1f);
+}
+
+.cube-icon__left {
+  fill: color-mix(in srgb, var(--cube-color, #ff5a1f) 62%, #111);
+}
+
+.cube-icon__right {
+  fill: color-mix(in srgb, var(--cube-color, #ff5a1f) 80%, #111);
+}
+
+.cube-card__req {
+  margin: 10px 0 0;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+.cube-card__req span {
+  font-weight: 700;
+  color: var(--text);
+}
+
+.cube-card__link {
+  display: inline-block;
+  margin-top: 12px;
+  font-weight: 700;
+  font-size: 0.92rem;
+}
