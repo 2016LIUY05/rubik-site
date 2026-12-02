@@ -3,21 +3,21 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import { site } from '../site.config.js';
 
 const prices = [
+  { people: '1 對 1', price: '700', note: '一對一，針對你的卡點直接指導' },
+  { people: '2 人', price: '900', note: '兩人同行，分攤更划算' },
+  { people: '3 人', price: '1,200', note: '小班教學' },
+  { people: '4 人', price: '1,500', note: '家庭／同學揪團' },
+  { people: '5 人', price: '1,800', note: '家庭／同學揪團' },
+  { people: '6 人', price: '2,100', note: '人數上限' },
+];
+
+const shops = [
+  { name: '可愛小店舖', url: 'https://shopee.tw/green007#product_list' },
   {
-    people: '1 人',
-    price: '700',
-    note: '一對一，針對你的卡點直接指導',
+    name: '小丸號魔術方塊屋',
+    url: 'https://shopee.tw/cuber_shop?categoryId=100639&entryPoint=ShopByPDP&itemId=28124359727',
   },
-  {
-    people: '2 人',
-    price: '900',
-    note: '朋友／兄弟姊妹一起學，分攤更划算',
-  },
-  {
-    people: '3 人',
-    price: '1200',
-    note: '小班教學，適合家庭或同學揪團',
-  },
+  { name: '丹丹魔方', url: 'https://shopee.tw/dandan1203' },
 ];
 ---
 
@@ -25,16 +25,16 @@ const prices = [
   <section class="page-head">
     <div class="container">
       <h1>課程</h1>
-      <p>到府教學，依人數計價。適合小朋友與大人，從零基礎到想變快都可以。</p>
+      <p>到府教學，依人數計價。零基礎或是想學速解都可以。</p>
     </div>
   </section>
 
   <section class="section">
     <div class="container">
       <div class="section__head">
-        <span class="section__kicker">到府課程</span>
-        <h2 class="section__title">到你家附近，帶你玩轉魔方</h2>
-        <p class="section__sub">每堂課以 1 小時為單位，人數越多單價越划算。</p>
+        <span class="section__kicker">到府課程(台中)</span>
+        <h2 class="section__title">到你家，帶你玩魔方</h2>
+        <p class="section__sub">每小時計價，可依狀況調整 1／1.5／2 小時，人數越多單價越划算。</p>
       </div>
 
       <div class="grid grid--3">
@@ -42,7 +42,7 @@ const prices = [
           <div class="card">
             <div class="card__body" style="text-align:center;">
               <h3 class="card__title" style="font-size:1.1rem;">{p.people}</h3>
-              <p style="font-size:2.4rem; font-weight:900; margin:12px 0 4px;">
+              <p style="font-size:2.1rem; font-weight:900; margin:12px 0 4px;">
                 ${p.price}<span style="font-size:1rem; font-weight:500; color:var(--muted);"> / 小時</span>
               </p>
               <p class="card__desc">{p.note}</p>
@@ -51,14 +51,18 @@ const prices = [
         ))}
       </div>
 
-      <div class="grid grid--2" style="margin-top:32px;">
+      <div class="note" style="margin-top:28px;">
+        ⏱️ <strong>上課時數可依狀況調整 1／1.5／2 小時。</strong>
+        兩人以上（含）建議 2 小時；1 人則看學員狀況，能專心就排 1.5 或 2 小時，可以學到更多、練習更扎實。
+      </div>
+
+      <div class="grid grid--2" style="margin-top:20px;">
         <div class="card">
           <div class="card__body">
-            <h3 class="card__title">課程內容</h3>
+            <h3 class="card__title">收費說明</h3>
             <ul style="margin:0; padding-left:1.2em; color:var(--muted);">
-              <li>零基礎：學會完成第一顆 3x3</li>
-              <li>進階：速解、斜轉（Skewb）專項</li>
-              <li>可依程度與目標客製</li>
+              <li>3 人以上，每多 1 人 +300 元，最多收 6 人。</li>
+              <li>速解課建議最多 2 人。除非是程度相同、想學同一個主題，才能多人團班；否則學習效果會很差喔。</li>
             </ul>
           </div>
         </div>
@@ -66,26 +70,38 @@ const prices = [
           <div class="card__body">
             <h3 class="card__title">上課方式</h3>
             <ul style="margin:0; padding-left:1.2em; color:var(--muted);">
-              <li>到府教學（地點請先私訊討論）</li>
-              <li>每小時為單位，可預約多堂</li>
+              <li>到府教學（僅限台中市，地點請先私訊討論）</li>
+              <li>1／1.5／2 小時，可預約多堂</li>
               <li>請自備魔方（沒有的話可先詢問）</li>
             </ul>
           </div>
         </div>
       </div>
 
-      <div class="note" style="margin-top:32px;">
-        💡 以上為參考價，實際費用與可預約時段會依地點與人數調整，報名前先私訊確認最準。
+      <div class="card" style="margin-top:20px;">
+        <div class="card__body">
+          <h3 class="card__title">教材購買</h3>
+          <p style="color:var(--muted); margin-bottom:12px;">
+            教材請至以下蝦皮店鋪購買（購買前可先詢問我，告知你的需求，我推薦你買哪些方塊喔）。
+          </p>
+          <ul style="margin:0; padding-left:1.2em;">
+            {shops.map((s) => (
+              <li style="margin-bottom:6px;">
+                <a href={s.url} target="_blank" rel="noopener">{s.name}</a>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
 
-      <div class="card" style="margin-top:32px;">
+      <div class="card" style="margin-top:20px;">
         <div class="card__body">
           <h3 class="card__title" style="font-size:1.3rem;">預約方式</h3>
           <p style="color:var(--muted); margin-bottom:12px;">直接私訊我報名，記得提供以下資訊，我會盡快回覆你：</p>
           <ol style="margin:0 0 20px; padding-left:1.4em; color:var(--muted);">
             <li>上課人數</li>
             <li>上課地點（縣市／區域）</li>
-            <li>小朋友的程度與學習的期望</li>
+            <li>學員的程度與學習的期望</li>
           </ol>
           <div style="display:flex; gap:12px; flex-wrap:wrap;">
             <a class="btn btn-primary" href={site.social.instagram} target="_blank" rel="noopener">IG 私訊報名</a>
