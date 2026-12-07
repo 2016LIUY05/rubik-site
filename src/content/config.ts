@@ -24,6 +24,10 @@ const lessons = defineCollection({
     youtube: z.string(),
     level: z.enum(['初階', '中階', '進階']).default('初階'),
     category: z.string().default('3x3'),
+    // 大類：探索（各式方塊教學）或 速解（目標導向）
+    track: z.enum(['探索', '速解']).default('探索'),
+    // 速解用的目標，例如「1 分鐘內」「30 秒內」
+    goal: z.string().optional(),
     duration: z.string().optional(),
     tags: z.array(z.string()).default([]),
     draft: z.boolean().default(false),

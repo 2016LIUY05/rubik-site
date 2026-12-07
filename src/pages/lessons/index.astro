@@ -2,10 +2,15 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import LessonCard from '../../components/LessonCard.astro';
 import { getCollection } from 'astro:content';
+import { speedGoals } from '../../data/speed-goals.js';
 
-const lessons = (await getCollection('lessons'))
+const allLessons = (await getCollection('lessons'))
   .filter((l) => !l.data.draft)
   .sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+
+// 兩大類：探索（各式方塊教學）／速解（目標導向）
+const exploreLessons = allLessons.filter((l) => l.data.track !== '速解');
+const speedLessons = allLessons.filter((l) => l.data.track === '速解');
 
 const levels = ['全部', '初階', '中階', '進階'];
 ---
@@ -14,12 +19,20 @@ const levels = ['全部', '初階', '中階', '進階'];
   <section class="page-head">
     <div class="container">
       <h1>免費教學</h1>
-      <p>每一支影片都附上文字重點，讓你可以邊看邊學。看不懂的地方，歡迎來找我上課。</p>
+      <p>分兩大類：想探索各種方塊，或想專攻速解。每一支影片都附上文字重點。</p>
     </div>
   </section>
 
   <section class="section">
     <div class="container">
+      <div class="section__head">
+        <span class="section__kicker">各式方塊教學</span>
+        <h2 class="section__title">想探索哪一顆方塊？</h2>
+        <p class="section__sub">
+          適合想認識各種方塊、輕鬆玩的人。可以先看<a href="/cubes/">方塊圖鑑</a>再挑。
+        </p>
+      </div>
+
       <div class="filters" id="filters">
         {levels.map((lv) => (
           <button class={lv === '全部' ? 'filter active' : 'filter'} type="button" data-level={lv}>
@@ -29,7 +42,7 @@ const levels = ['全部', '初階', '中階', '進階'];
       </div>
 
       <div class="grid grid--3" id="lesson-grid">
-        {lessons.map((lesson) => (
+        {exploreLessons.map((lesson) => (
           <div class="lesson-item" data-level={lesson.data.level}>
             <LessonCard lesson={lesson} />
           </div>
@@ -39,6 +52,39 @@ const levels = ['全部', '初階', '中階', '進階'];
   </section>
 
   <section class="section section--alt">
+    <div class="container">
+      <div class="section__head">
+        <span class="section__kicker">速解系列</span>
+        <h2 class="section__title">目標導向，一個主題一個主題練</h2>
+        <p class="section__sub">
+          適合能自我監督、願意大量練習的人。選一個目標，從這裡開始。
+        </p>
+      </div>
+
+      <div class="grid grid--2">
+        {speedGoals.map((g) => (
+          <div class="card">
+            <div class="card__body">
+              <div class="card__meta">
+                <span class="badge">3x3 速解</span>
+                <span class="badge">即將推出</span>
+              </div>
+              <h3 class="card__title">{g.label}</h3>
+              <p class="card__desc">{g.desc}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      {speedLessons.length > 0 && (
+        <div class="grid grid--3" style="margin-top:24px;">
+          {speedLessons.map((lesson) => <LessonCard lesson={lesson} />)}
+        </div>
+      )}
+    </div>
+  </section>
+
+  <section class="section">
     <div class="container">
       <div class="cta">
         <h2>影片看完了，還是不會轉？</h2>
@@ -51,7 +97,7 @@ const levels = ['全部', '初階', '中階', '進階'];
 
 <script>
   const filters = document.getElementById('filters');
-  const items = document.querySelectorAll('.lesson-item');
+  const items = document.querySelectorAll('#lesson-grid .lesson-item');
   filters?.addEventListener('click', (e) => {
     const btn = e.target.closest('.filter');
     if (!btn) return;

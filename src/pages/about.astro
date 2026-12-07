@@ -1,20 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { site } from '../site.config.js';
-
-// WCA 官方成績（資料來源：WCA 選手頁）
-const records = [
-  { event: '3x3', single: '8.44', average: '9.58', highlight: true },
-  { event: '斜轉 Skewb', single: '1.95', average: '2.91', highlight: true },
-  { event: '3x3 單手', single: '15.01', average: '18.21' },
-  { event: '2x2', single: '2.26', average: '3.18' },
-  { event: '4x4', single: '39.29', average: '45.72' },
-  { event: '5x5', single: '1:08.20', average: '1:27.34' },
-  { event: '金字塔 Pyraminx', single: '3.26', average: '6.01' },
-  { event: '魔錶 Clock', single: '9.47', average: '11.48' },
-  { event: '五魔方 Megaminx', single: '1:37.46', average: '—' },
-  { event: 'Square-1', single: '17.88', average: '21.80' },
-];
 ---
 
 <BaseLayout title="關於我">
@@ -29,48 +15,27 @@ const records = [
     <div class="container-narrow prose">
       <h2>嗨，我是語芳</h2>
       <p>
-        我是一名來自台灣的魔方選手，WCA 選手編號 <strong>2016LIUY05</strong>，主要征戰 3x3 與斜轉（Skewb）項目。
-        我從 2016 年開始參加 WCA 官方比賽，至今參加過 <strong>27 場</strong>比賽、累積 <strong>768 次</strong>正式計時。
+        我是一名來自台灣的魔方選手，WCA 選手ID <strong>2016LIUY05</strong>，主攻斜轉(Skewb)項目。
+        我從2016年開始參加WCA官方比賽，至今參加過 <strong>27 場</strong>比賽、累積 <strong>768 次</strong>復原。
       </p>
       <p>
-        我的斜轉項目在全國排名前段班——目前平均 <strong>2.91 秒</strong>（全國第 3）、單次 <strong>1.95 秒</strong>。
-        同時 3x3 平均也有 <strong>9.58 秒</strong>的水準。
+        我的斜轉成績目前是全國第三，平均 <strong>2.91 秒</strong>、單次 <strong>1.95 秒</strong>。
+        同時3x3平均也有 <strong>9.58 秒</strong>的水準。
       </p>
       <p>
-        <a class="btn btn-primary" href={site.wca} target="_blank" rel="noopener">看我的 WCA 官方成績</a>
+        <a class="btn btn-primary" href={site.wca} target="_blank" rel="noopener">看我全部的 WCA 官方成績</a>
       </p>
-
-      <h2>選手成績</h2>
-      <p>以下是 WCA 官方個人最佳紀錄（單次／平均，單位：秒）：</p>
-      <table class="data-table">
-        <thead>
-          <tr>
-            <th>項目</th>
-            <th>單次最佳</th>
-            <th>平均</th>
-          </tr>
-        </thead>
-        <tbody>
-          {records.map((r) => (
-            <tr>
-              <td>{r.event}{r.highlight ? ' ★' : ''}</td>
-              <td>{r.single}</td>
-              <td>{r.average}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
 
       <h2>獎牌與紀錄</h2>
       <ul>
         <li>WCA 比賽獎牌：<strong>13 面</strong>（金牌 6、銀牌 5、銅牌 2）</li>
         <li>國家紀錄：<strong>1 項</strong></li>
+        <li>2017-2022台灣魔術方塊紀錄保持人</li>
       </ul>
 
       <h2>教學理念</h2>
       <p>
-        我相信「理解」比「死背公式」重要。我的課程會依照每個人的程度與目標調整，
-        不論你是完全沒碰過魔方的新手，還是想突破個人最佳成績的選手，都能找到適合自己的學習節奏。
+        我會依照每個人的程度與目標調整課程內容，不論你是完全沒碰過魔方的新手，還是想追求速度的玩家，都能對你有所幫助。
       </p>
 
       <h2>聯絡我</h2>
