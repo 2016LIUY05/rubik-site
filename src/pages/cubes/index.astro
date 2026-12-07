@@ -30,13 +30,7 @@ const levels = ['全部', '入門', '進階', '高階'];
             <div class="card cube-card">
               <div class="cube-card__visual">
                 {cube.image ? (
-                  <img
-                    src={cube.image}
-                    alt={cube.name}
-                    loading="lazy"
-                    width="120"
-                    height="120"
-                  />
+                  <img src={cube.image} alt={cube.name} loading="lazy" />
                 ) : (
                   <CubeIcon color={cube.color} />
                 )}
