@@ -6,25 +6,56 @@ import { getCollection } from 'astro:content';
 const posts = (await getCollection('posts'))
   .filter((p) => !p.data.draft)
   .sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+
+// 預設分類（就算還沒有文章也會顯示），再加上文章裡實際出現的分類
+const defaultCategories = ['比賽紀錄', '心得', '方塊評測', '計時工具'];
+const categories = ['全部', ...new Set([...defaultCategories, ...posts.map((p) => p.data.category)])];
 ---
 
-<BaseLayout title="比賽紀錄">
+<BaseLayout title="文章">
   <section class="page-head">
     <div class="container">
-      <h1>比賽紀錄</h1>
-      <p>我的參賽紀錄、復盤與練方塊心得。</p>
+      <h1>文章</h1>
+      <p>比賽紀錄、復盤、心得與教學筆記，都整理在這裡。</p>
     </div>
   </section>
 
   <section class="section">
     <div class="container">
+      <div class="filters" id="post-filters">
+        {categories.map((c) => (
+          <button class={c === '全部' ? 'filter active' : 'filter'} type="button" data-cat={c}>
+            {c}
+          </button>
+        ))}
+      </div>
+
       {posts.length === 0 ? (
         <p style="text-align:center; color:var(--muted);">還沒有文章，敬請期待！</p>
       ) : (
-        <div class="grid grid--3">
-          {posts.map((post) => <PostCard post={post} />)}
+        <div class="grid grid--3" id="post-grid">
+          {posts.map((post) => (
+            <div class="post-item" data-category={post.data.category}>
+              <PostCard post={post} />
+            </div>
+          ))}
         </div>
       )}
     </div>
   </section>
 </BaseLayout>
+
+<script>
+  const filters = document.getElementById('post-filters');
+  const items = document.querySelectorAll('#post-grid .post-item');
+  filters?.addEventListener('click', (e) => {
+    const btn = e.target.closest('.filter');
+    if (!btn) return;
+    filters.querySelectorAll('.filter').forEach((b) => b.classList.remove('active'));
+    btn.classList.add('active');
+    const cat = btn.dataset.cat;
+    items.forEach((it) => {
+      it.style.display = cat === '全部' || it.dataset.category === cat ? '' : 'none';
+    });
+  });
+</script>

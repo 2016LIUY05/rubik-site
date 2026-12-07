@@ -8,7 +8,7 @@ export async function GET(context) {
     .sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
 
   return rss({
-    title: `${site.name}｜比賽紀錄與心得`,
+    title: `${site.name}｜文章與心得`,
     description: site.description,
     site: context.site,
     items: posts.map((p) => ({

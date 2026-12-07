@@ -53,7 +53,7 @@ const posts = (await getCollection('posts'))
     <section class="section section--alt">
       <div class="container">
         <div class="section__head">
-          <span class="section__kicker">比賽紀錄</span>
+          <span class="section__kicker">文章</span>
           <h2 class="section__title">最近的心得與復盤</h2>
           <p class="section__sub">選手的心路歷程與比賽復盤，都在這裡。</p>
         </div>
@@ -61,7 +61,7 @@ const posts = (await getCollection('posts'))
           {posts.map((post) => <PostCard post={post} />)}
         </div>
         <div style="text-align:center; margin-top:28px;">
-          <a class="btn btn-outline" href="/blog/">看全部紀錄</a>
+          <a class="btn btn-outline" href="/blog/">看全部文章</a>
         </div>
       </div>
     </section>
