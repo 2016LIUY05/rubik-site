@@ -621,6 +621,75 @@ p {
   margin: 1.2em 0;
 }
 
+/* 關於我頁面照片 */
+.about-photo {
+  margin: 0 auto 1.8em;
+  max-width: 460px;
+}
+
+.about-photo img {
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  margin: 0;
+}
+
+/* 獎牌動畫卡片 */
+.medal-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin: 1.6em 0 0.5em;
+}
+
+.medal-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 20px 10px;
+  border-radius: var(--radius);
+  color: #fff;
+  text-align: center;
+  box-shadow: var(--shadow);
+}
+
+.medal-card__emoji {
+  font-size: 1.7rem;
+  line-height: 1;
+}
+
+.medal-card__label {
+  font-size: 0.88rem;
+  font-weight: 700;
+  opacity: 0.95;
+}
+
+.medal-card__num {
+  font-size: 2.3rem;
+  font-weight: 900;
+  line-height: 1.1;
+}
+
+.medal-card--gold {
+  background: linear-gradient(135deg, #d4a017, #9c7400);
+}
+
+.medal-card--silver {
+  background: linear-gradient(135deg, #8a97a8, #5c6773);
+}
+
+.medal-card--bronze {
+  background: linear-gradient(135deg, #b06b3c, #7c4a25);
+}
+
+@media (max-width: 560px) {
+  .medal-cards {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* ---------- 篩選列 ---------- */
 .filters {
   display: flex;
@@ -645,6 +714,20 @@ p {
   background: var(--text);
   color: #fff;
   border-color: var(--text);
+}
+
+.filter__count {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.08);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.filter.active .filter__count {
+  background: rgba(255, 255, 255, 0.22);
 }
 
 /* ---------- 呼叫行動橫幅 ---------- */

@@ -4,13 +4,15 @@ import CubeIcon from '../../components/CubeIcon.astro';
 import { cubes } from '../../data/cubes.js';
 
 const levels = ['全部', '入門', '進階', '高階'];
+const countOf = (lv) =>
+  lv === '全部' ? cubes.length : cubes.filter((c) => c.difficulty === lv).length;
 ---
 
 <BaseLayout title="方塊圖鑑">
   <section class="page-head">
     <div class="container">
       <h1>方塊圖鑑</h1>
-      <p>不知道要從哪一顆開始？這裡整理常見方塊的難度與前置條件，幫你找到最適合的那一顆。</p>
+      <p>不知道要從哪一顆開始學？這裡整理了眾多方塊的難度，幫助您挑選適合的方塊。</p>
     </div>
   </section>
 
@@ -20,6 +22,7 @@ const levels = ['全部', '入門', '進階', '高階'];
         {levels.map((lv) => (
           <button class={lv === '全部' ? 'filter active' : 'filter'} type="button" data-level={lv}>
             {lv}
+            <span class="filter__count">{countOf(lv)}</span>
           </button>
         ))}
       </div>
@@ -52,7 +55,7 @@ const levels = ['全部', '入門', '進階', '高階'];
       </div>
 
       <div class="note" style="margin-top:32px;">
-        💡 不確定要學哪一顆？直接私訊我，告訴我你的目標，我幫你挑最適合的入門方塊。
+        💡 看完還是不確定要學哪一顆？直接<a href="/contact/">私訊</a>我，告訴我你的想法，我幫你挑。
       </div>
     </div>
   </section>

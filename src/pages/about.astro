@@ -7,12 +7,14 @@ import { site } from '../site.config.js';
   <section class="page-head">
     <div class="container">
       <h1>關於我</h1>
-      <p>嗨，我是語芳（Yu-Fang Liu），台灣魔方選手，主攻斜轉速解。</p>
     </div>
   </section>
 
   <section class="section">
     <div class="container-narrow prose">
+      <figure class="about-photo">
+        <img src="/images/about-photo.jpg" alt="語芳在魔方比賽中解方塊" width="1000" height="1000" />
+      </figure>
       <h2>嗨，我是語芳</h2>
       <p>
         我是一名來自台灣的魔方選手，WCA 選手ID <strong>2016LIUY05</strong>，主攻斜轉(Skewb)項目。
@@ -33,18 +35,59 @@ import { site } from '../site.config.js';
         <li>2017-2022台灣魔術方塊紀錄保持人</li>
       </ul>
 
-      <h2>教學理念</h2>
-      <p>
-        我會依照每個人的程度與目標調整課程內容，不論你是完全沒碰過魔方的新手，還是想追求速度的玩家，都能對你有所幫助。
-      </p>
-
-      <h2>聯絡我</h2>
-      <p>
-        想上課、合作或聊聊魔方？<a href="/contact/">點這裡聯絡我</a>，或直接追蹤我的
-        <a href={site.social.instagram} target="_blank" rel="noopener">Instagram</a>
-        與
-        <a href={site.social.youtube} target="_blank" rel="noopener">YouTube</a>。
-      </p>
+      <div class="medal-cards">
+        <div class="medal-card medal-card--gold">
+          <span class="medal-card__emoji" aria-hidden="true">🥇</span>
+          <span class="medal-card__label">金牌</span>
+          <span class="medal-card__num" data-target="6">0</span>
+        </div>
+        <div class="medal-card medal-card--silver">
+          <span class="medal-card__emoji" aria-hidden="true">🥈</span>
+          <span class="medal-card__label">銀牌</span>
+          <span class="medal-card__num" data-target="5">0</span>
+        </div>
+        <div class="medal-card medal-card--bronze">
+          <span class="medal-card__emoji" aria-hidden="true">🥉</span>
+          <span class="medal-card__label">銅牌</span>
+          <span class="medal-card__num" data-target="2">0</span>
+        </div>
+      </div>
     </div>
   </section>
+
+  <script>
+    const nums = document.querySelectorAll('.medal-card__num');
+
+    const run = (el) => {
+      const target = Number(el.dataset.target || 0);
+      const duration = 1300;
+      const t0 = performance.now();
+      const tick = (now) => {
+        const p = Math.min(1, (now - t0) / duration);
+        const eased = 1 - Math.pow(1 - p, 3); // easeOutCubic
+        el.textContent = String(Math.round(eased * target));
+        if (p < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    };
+
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              run(entry.target);
+              io.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.4 }
+      );
+      nums.forEach((el) => io.observe(el));
+    } else {
+      nums.forEach((el) => {
+        el.textContent = String(el.dataset.target || 0);
+      });
+    }
+  </script>
 </BaseLayout>
