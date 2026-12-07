@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import ContactButtons from '../components/ContactButtons.astro';
 import { site } from '../site.config.js';
 
 const prices = [
@@ -122,18 +123,12 @@ const shops = [
           <p style="color:var(--muted); margin-bottom:12px;">直接私訊我報名，記得提供以下資訊，我會盡快回覆你：</p>
           <ol style="margin:0 0 20px; padding-left:1.4em; color:var(--muted);">
             <li>上課人數：人</li>
-            <li>上課地點（縣市／區域）：</li>
-            <li>可以上課的時間（縣市／區域）：</li>
+            <li>上課地點：</li>
+            <li>可以上課的時間：</li>
             <li>學員的程度：</li>
             <li>想學什麼：</li>
           </ol>
-          <div style="display:flex; gap:12px; flex-wrap:wrap;">
-            <a class="btn btn-primary" href={site.social.instagram} target="_blank" rel="noopener">IG 私訊報名</a>
-            <a class="btn btn-outline" href={site.messenger} target="_blank" rel="noopener">Messenger 私訊</a>
-            {site.line && (
-              <a class="btn btn-outline" href={site.line} target="_blank" rel="noopener">LINE 報名</a>
-            )}
-          </div>
+          <ContactButtons />
         </div>
       </div>
     </div>
@@ -172,13 +167,7 @@ const shops = [
       <div class="cta" style="margin-top:32px;">
         <h2>想變快？先聊聊你的目標</h2>
         <p>告訴我你目前的秒數和目標，我會幫你安排最適合的訓練方向。</p>
-        <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
-          <a class="btn btn-primary" href={site.social.instagram} target="_blank" rel="noopener">IG 私訊報名</a>
-          <a class="btn btn-outline" href={site.messenger} target="_blank" rel="noopener">Messenger 私訊</a>
-          {site.line && (
-            <a class="btn btn-outline" href={site.line} target="_blank" rel="noopener">LINE 報名</a>
-          )}
-        </div>
+        <ContactButtons center />
       </div>
     </div>
   </section>

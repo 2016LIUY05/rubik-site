@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import ContactButtons from '../components/ContactButtons.astro';
 import { site } from '../site.config.js';
 ---
 
@@ -45,19 +46,15 @@ import { site } from '../site.config.js';
       <div class="card" style="margin-top:28px;">
         <div class="card__body">
           <h3 class="card__title" style="font-size:1.3rem;">預約課程請提供</h3>
-          <p style="color:var(--muted); margin-bottom:12px;">私訊我時，記得告訴我這 3 件事，方便我安排：</p>
+          <p style="color:var(--muted); margin-bottom:12px;">私訊我時，記得提供以下資訊，方便我安排：</p>
           <ol style="margin:0 0 20px; padding-left:1.4em; color:var(--muted);">
-            <li>上課人數</li>
-            <li>上課地點（縣市／區域）</li>
-            <li>小朋友的程度與學習的期望</li>
+            <li>上課人數：人</li>
+            <li>上課地點：</li>
+            <li>可以上課的時間：</li>
+            <li>學員的程度：</li>
+            <li>想學什麼：</li>
           </ol>
-          <div style="display:flex; gap:12px; flex-wrap:wrap;">
-            <a class="btn btn-primary" href={site.social.instagram} target="_blank" rel="noopener">IG 私訊報名</a>
-            <a class="btn btn-outline" href={site.messenger} target="_blank" rel="noopener">Messenger 私訊</a>
-            {site.line && (
-              <a class="btn btn-outline" href={site.line} target="_blank" rel="noopener">LINE 報名</a>
-            )}
-          </div>
+          <ContactButtons />
         </div>
       </div>
 
