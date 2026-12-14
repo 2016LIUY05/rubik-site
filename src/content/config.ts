@@ -13,7 +13,7 @@ const posts = defineCollection({
   }),
 });
 
-// 免費教學（影片）：三層分類＝方塊 → 難度 → 系列
+// 教學（影片）：三層分類＝方塊 → 難度 → 系列
 const lessons = defineCollection({
   type: 'content',
   schema: z.object({

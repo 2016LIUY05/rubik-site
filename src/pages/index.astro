@@ -22,7 +22,7 @@ const posts = (await getCollection('posts'))
       <h1 class="hero__title">{site.tagline}</h1>
       <p class="hero__sub">{site.description}</p>
       <div class="hero__actions">
-        <a class="btn btn-ghost" href="/lessons/">免費教學影片</a>
+        <a class="btn btn-ghost" href="/lessons/">教學影片</a>
         <a class="btn btn-primary" href="/courses/">預約課程</a>
       </div>
     </div>
@@ -31,9 +31,8 @@ const posts = (await getCollection('posts'))
   <section class="section">
     <div class="container">
       <div class="section__head">
-        <span class="section__kicker">免費教學</span>
+        <span class="section__kicker">教學</span>
         <h2 class="section__title">最新教學影片</h2>
-        <p class="section__sub">看不懂再來找我上課</p>
       </div>
       <div class="grid grid--3">
         {lessons.map((lesson) => <LessonCard lesson={lesson} />)}

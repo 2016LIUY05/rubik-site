@@ -285,14 +285,9 @@ p {
 }
 
 .logo__cube {
-  width: 24px;
-  height: 24px;
-  border-radius: 6px;
-  background: linear-gradient(90deg, #c41e3a 50%, #ffd500 50%),
-    linear-gradient(90deg, #009e60 50%, #0051ba 50%);
-  background-size: 50% 50%;
-  background-position: 0 0, 0 100%;
-  background-repeat: no-repeat;
+  width: 32px;
+  height: 32px;
+  display: block;
   flex: 0 0 auto;
 }
 
@@ -832,7 +827,7 @@ p {
   }
 }
 
-/* 免費教學：三層側欄 */
+/* 教學：三層側欄 */
 .lessons-layout {
   display: grid;
   grid-template-columns: 240px 1fr;
@@ -1402,7 +1397,7 @@ p {
   background: #1f2937;
 }
 
-/* ---------- 免費教學：側欄導引線 ---------- */
+/* ---------- 教學：側欄導引線 ---------- */
 .ls-family__body {
   margin-left: 10px;
   padding: 0 0 6px 10px;
@@ -1421,7 +1416,7 @@ p {
   border-left: 1px solid var(--line);
 }
 
-/* ---------- 免費教學：播放清單 ---------- */
+/* ---------- 教學：播放清單 ---------- */
 .pl-hero {
   display: grid;
   grid-template-columns: 320px 1fr;
@@ -1546,7 +1541,7 @@ p {
   }
 }
 
-/* ---------- 免費教學：系列總覽 ---------- */
+/* ---------- 教學：系列總覽 ---------- */
 .ov-head {
   margin-bottom: 20px;
 }
@@ -1636,7 +1631,7 @@ p {
   background: #f0f2f6;
 }
 
-/* ---------- 免費教學：搜尋 ---------- */
+/* ---------- 教學：搜尋 ---------- */
 .lesson-search {
   position: relative;
   max-width: 420px;
