@@ -8,7 +8,10 @@ const countOf = (lv) =>
   lv === '全部' ? cubes.length : cubes.filter((c) => c.difficulty === lv).length;
 ---
 
-<BaseLayout title="方塊圖鑑">
+<BaseLayout
+  title="方塊圖鑑"
+  description="43 顆魔術方塊圖鑑，依入門、進階、高階分類，附照片、難度與前置條件，幫你挑到最適合的方塊。"
+>
   <section class="page-head">
     <div class="container">
       <h1>方塊圖鑑</h1>

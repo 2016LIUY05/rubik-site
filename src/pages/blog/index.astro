@@ -12,7 +12,10 @@ const defaultCategories = ['比賽紀錄', '心得', '方塊評測', '計時工�
 const categories = ['全部', ...new Set([...defaultCategories, ...posts.map((p) => p.data.category)])];
 ---
 
-<BaseLayout title="文章">
+<BaseLayout
+  title="文章"
+  description="語芳的比賽紀錄、心得、方塊評測與計時工具分享，帶你從選手視角看魔方。"
+>
   <section class="page-head">
     <div class="container">
       <h1>文章</h1>
