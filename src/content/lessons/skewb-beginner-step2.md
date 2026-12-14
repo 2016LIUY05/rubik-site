@@ -3,8 +3,10 @@ title: "斜轉入門（二）：第二步，四個中心"
 description: "第一層完成後，處理對面的四個中心塊。斜轉入門三部曲的第二支。"
 date: "2024-09-16"
 youtube: "IqnXMWQSH9w"
-level: "初階"
-category: "斜轉入門"
+level: "入門"
+cube: "斜轉"
+series: "斜轉入門"
+order: 2
 tags: ["斜轉", "Skewb", "入門", "中心塊"]
 ---
 

@@ -3,8 +3,10 @@ title: "斜轉入門（一）：第一步，解一層"
 description: "斜轉入門三部曲的第一支。帶你認識斜轉的角塊，並完成第一層。"
 date: "2024-09-16"
 youtube: "8HTsGffVqVE"
-level: "初階"
-category: "斜轉入門"
+level: "入門"
+cube: "斜轉"
+series: "斜轉入門"
+order: 1
 tags: ["斜轉", "Skewb", "入門", "第一層"]
 ---
 

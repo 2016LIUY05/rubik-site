@@ -3,8 +3,10 @@ title: "4x4 PLL Parity：pN 斜角換"
 description: "4x4 的 PLL Parity——斜角換（pN）。只要會 T-Perm，就能理解這條公式。"
 date: "2026-04-03"
 youtube: "rcOzYiiG-fY"
-level: "中階"
-category: "4x4 Parity"
+level: "高級"
+cube: "4x4"
+series: "PLL Parity公式集"
+order: 3
 tags: ["4x4", "PLL Parity", "特殊狀況"]
 ---
 

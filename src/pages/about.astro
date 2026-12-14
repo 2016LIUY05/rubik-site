@@ -11,45 +11,52 @@ import { site } from '../site.config.js';
   </section>
 
   <section class="section">
-    <div class="container-narrow prose">
-      <figure class="about-photo">
-        <img src="/images/about-photo.jpg" alt="語芳在魔方比賽中解方塊" width="1000" height="1000" />
-      </figure>
-      <h2>嗨，我是語芳</h2>
-      <p>
-        我是一名來自台灣的魔方選手，WCA 選手ID <strong>2016LIUY05</strong>，主攻斜轉(Skewb)項目。
-        我從2016年開始參加WCA官方比賽，至今參加過 <strong>27 場</strong>比賽、累積 <strong>768 次</strong>復原。
-      </p>
-      <p>
-        我的斜轉成績目前是全國第三，平均 <strong>2.91 秒</strong>、單次 <strong>1.95 秒</strong>。
-        同時3x3平均也有 <strong>9.58 秒</strong>的水準。
-      </p>
-      <p>
-        <a class="btn btn-primary" href={site.wca} target="_blank" rel="noopener">看我全部的 WCA 官方成績</a>
-      </p>
-
-      <h2>獎牌與紀錄</h2>
-      <ul>
-        <li>WCA 比賽獎牌：<strong>13 面</strong>（金牌 6、銀牌 5、銅牌 2）</li>
-        <li>國家紀錄：<strong>1 項</strong></li>
-        <li>2017-2022台灣魔術方塊紀錄保持人</li>
-      </ul>
-
-      <div class="medal-cards">
-        <div class="medal-card medal-card--gold">
-          <span class="medal-card__emoji" aria-hidden="true">🥇</span>
-          <span class="medal-card__label">金牌</span>
-          <span class="medal-card__num" data-target="6">0</span>
+    <div class="container-narrow">
+      <div class="about-hero">
+        <div class="about-hero__text prose">
+          <h2>嗨，我是語芳</h2>
+          <p>
+            我是一名來自台灣的魔方選手，WCA 選手ID <strong>2016LIUY05</strong>，主攻斜轉(Skewb)項目。
+            我從2016年開始參加WCA官方比賽，至今參加過 <strong>27 場</strong>比賽、累積 <strong>768 次</strong>復原。
+          </p>
+          <p>
+            我的斜轉成績目前是全國第三，平均 <strong>2.91 秒</strong>、單次 <strong>1.95 秒</strong>。
+            同時3x3平均也有 <strong>9.58 秒</strong>的水準。
+          </p>
+          <p>
+            <a class="btn btn-primary" href={site.wca} target="_blank" rel="noopener">看我全部的 WCA 官方成績</a>
+          </p>
         </div>
-        <div class="medal-card medal-card--silver">
-          <span class="medal-card__emoji" aria-hidden="true">🥈</span>
-          <span class="medal-card__label">銀牌</span>
-          <span class="medal-card__num" data-target="5">0</span>
-        </div>
-        <div class="medal-card medal-card--bronze">
-          <span class="medal-card__emoji" aria-hidden="true">🥉</span>
-          <span class="medal-card__label">銅牌</span>
-          <span class="medal-card__num" data-target="2">0</span>
+
+        <figure class="about-photo">
+          <img src="/images/about-photo.jpg" alt="語芳在魔方比賽中解方塊" width="1000" height="1000" />
+        </figure>
+      </div>
+
+      <div class="prose">
+        <h2>獎牌與紀錄</h2>
+        <ul>
+          <li>WCA 比賽獎牌：<strong>13 面</strong>（金牌 6、銀牌 5、銅牌 2）</li>
+          <li>國家紀錄：<strong>1 項</strong></li>
+          <li>2017-2022台灣斜轉魔術方塊紀錄保持人</li>
+        </ul>
+
+        <div class="medal-cards">
+          <div class="medal-card medal-card--gold">
+            <span class="medal-card__emoji" aria-hidden="true">🥇</span>
+            <span class="medal-card__label">金牌</span>
+            <span class="medal-card__num" data-target="6">0</span>
+          </div>
+          <div class="medal-card medal-card--silver">
+            <span class="medal-card__emoji" aria-hidden="true">🥈</span>
+            <span class="medal-card__label">銀牌</span>
+            <span class="medal-card__num" data-target="5">0</span>
+          </div>
+          <div class="medal-card medal-card--bronze">
+            <span class="medal-card__emoji" aria-hidden="true">🥉</span>
+            <span class="medal-card__label">銅牌</span>
+            <span class="medal-card__num" data-target="2">0</span>
+          </div>
         </div>
       </div>
     </div>

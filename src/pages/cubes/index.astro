@@ -12,50 +12,55 @@ const countOf = (lv) =>
   <section class="page-head">
     <div class="container">
       <h1>方塊圖鑑</h1>
-      <p>不知道要從哪一顆開始學？這裡整理了眾多方塊的難度，幫助您挑選適合的方塊。</p>
+      <p>不知道要從哪一顆開始學？這裡整理了眾多難度不同的方塊供您參考。</p>
+      <div class="note" style="margin-top:16px; margin-bottom:0;">
+        💡 看完還是不確定要學哪一顆？直接<a href="/contact/">私訊</a>我，告訴我你的想法，我幫你挑。
+      </div>
     </div>
   </section>
 
   <section class="section">
     <div class="container">
-      <div class="filters" id="cube-filters">
-        {levels.map((lv) => (
-          <button class={lv === '全部' ? 'filter active' : 'filter'} type="button" data-level={lv}>
-            {lv}
-            <span class="filter__count">{countOf(lv)}</span>
-          </button>
-        ))}
-      </div>
-
-      <div class="grid grid--3" id="cube-grid">
-        {cubes.map((cube) => (
-          <div class="cube-item" data-level={cube.difficulty}>
-            <div class="card cube-card">
-              <div class="cube-card__visual">
-                {cube.image ? (
-                  <img src={cube.image} alt={cube.name} loading="lazy" />
-                ) : (
-                  <CubeIcon color={cube.color} />
-                )}
-              </div>
-              <div class="card__body">
-                <div class="card__meta">
-                  <span class="badge">{cube.difficulty}</span>
-                </div>
-                <h3 class="card__title">{cube.name}</h3>
-                <p class="card__desc">{cube.description}</p>
-                <p class="cube-card__req"><span>前置：</span>{cube.prerequisite}</p>
-                {cube.lesson && (
-                  <a class="cube-card__link" href={`/lessons/${cube.lesson}/`}>看教學影片 →</a>
-                )}
-              </div>
-            </div>
+      <div class="cubes-layout">
+        <aside class="cubes-sidebar">
+          <div class="filters filters--vertical" id="cube-filters">
+            {levels.map((lv) => (
+              <button class={lv === '全部' ? 'filter active' : 'filter'} type="button" data-level={lv}>
+                {lv}
+                <span class="filter__count">{countOf(lv)}</span>
+              </button>
+            ))}
           </div>
-        ))}
-      </div>
+        </aside>
 
-      <div class="note" style="margin-top:32px;">
-        💡 看完還是不確定要學哪一顆？直接<a href="/contact/">私訊</a>我，告訴我你的想法，我幫你挑。
+        <div class="cubes-main">
+          <div class="grid grid--3" id="cube-grid">
+            {cubes.map((cube) => (
+              <div class="cube-item" data-level={cube.difficulty}>
+                <div class="card cube-card">
+                  <div class="cube-card__visual">
+                    {cube.image ? (
+                      <img src={cube.image} alt={cube.name} loading="lazy" />
+                    ) : (
+                      <CubeIcon color={cube.color} />
+                    )}
+                  </div>
+                  <div class="card__body">
+                    <div class="card__meta">
+                      <span class="badge">{cube.difficulty}</span>
+                    </div>
+                    <h3 class="card__title">{cube.name}</h3>
+                    <p class="card__desc">{cube.description}</p>
+                    <p class="cube-card__req"><span>前置：</span>{cube.prerequisite}</p>
+                    {cube.lesson && (
+                      <a class="cube-card__link" href={`/lessons/${cube.lesson}/`}>看教學影片 →</a>
+                    )}
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -74,4 +79,13 @@ const countOf = (lv) =>
       it.style.display = level === '全部' || it.dataset.level === level ? '' : 'none';
     });
   });
+
+  // 從網址的 ?level= 套用初始分類（給導覽下拉選單用）
+  const levelParam = new URLSearchParams(location.search).get('level');
+  if (levelParam && filters) {
+    const target = Array.from(filters.querySelectorAll('.filter')).find(
+      (b) => b.dataset.level === levelParam
+    );
+    target?.click();
+  }
 </script>

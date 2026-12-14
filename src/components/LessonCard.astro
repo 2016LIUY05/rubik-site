@@ -4,7 +4,7 @@ interface Props {
 }
 
 const { lesson } = Astro.props;
-const { title, level, category, description, youtube } = lesson.data;
+const { title, level, series, description, youtube } = lesson.data;
 const thumb = `https://i.ytimg.com/vi/${youtube}/hqdefault.jpg`;
 ---
 
@@ -15,7 +15,7 @@ const thumb = `https://i.ytimg.com/vi/${youtube}/hqdefault.jpg`;
   </div>
   <div class="card__body">
     <div class="card__meta">
-      <span class="badge">{category}</span>
+      <span class="badge">{series}</span>
     </div>
     <h3 class="card__title">{title}</h3>
     <p class="card__desc">{description}</p>

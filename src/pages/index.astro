@@ -22,13 +22,8 @@ const posts = (await getCollection('posts'))
       <h1 class="hero__title">{site.tagline}</h1>
       <p class="hero__sub">{site.description}</p>
       <div class="hero__actions">
-        <a class="btn btn-light" href="/lessons/">免費教學影片</a>
-        <a class="btn btn-ghost" href="/courses/">預約課程</a>
-      </div>
-      <div class="hero__meta">
-        <span class="badge">3x3 平均 9.58 秒</span>
-        <span class="badge">斜轉平均 2.91 秒</span>
-        <span class="badge">WCA 13 面獎牌</span>
+        <a class="btn btn-ghost" href="/lessons/">免費教學影片</a>
+        <a class="btn btn-primary" href="/courses/">預約課程</a>
       </div>
     </div>
   </section>
@@ -66,14 +61,4 @@ const posts = (await getCollection('posts'))
       </div>
     </section>
   )}
-
-  <section class="section">
-    <div class="container">
-      <div class="cta">
-        <h2>想學得更快、更系統化？</h2>
-        <p>影片只是開頭，真正的進步來自「對症下藥」的指導。不管是初學者還是想突破瓶頸的選手，歡迎來找我上課。</p>
-        <a class="btn btn-primary" href="/courses/">了解課程</a>
-      </div>
-    </div>
-  </section>
 </BaseLayout>

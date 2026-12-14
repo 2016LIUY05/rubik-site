@@ -1,0 +1,62 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+// 速解區：用目標秒數規劃
+// 之後要補「要學什麼」和「大概花多久」時，記得在卡片裡加回來
+const speedPlans = [
+  {
+    target: 'SUB 1 分鐘',
+    title: '3x3 一分鐘內',
+  },
+  {
+    target: 'SUB 30',
+    title: '3x3 30 秒內',
+  },
+  {
+    target: 'SUB 20',
+    title: '3x3 20 秒內',
+  },
+  {
+    target: 'SUB 10 秒',
+    title: '斜轉 10 秒內',
+  },
+  {
+    target: 'SUB 4 秒',
+    title: '斜轉 4 秒內',
+  },
+  {
+    target: 'SUB 3 秒',
+    title: '斜轉 3 秒內',
+  },
+  {
+    target: 'SUB 1 分鐘',
+    title: '4x4 一分鐘內',
+  },
+];
+---
+
+<BaseLayout title="速解區">
+  <section class="page-head">
+    <div class="container">
+      <h1>速解區</h1>
+      <p>專門給想「變快」的你。用目標秒數規劃，清楚知道每一步要學什麼、大概要花多久。</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="grid grid--3">
+        {speedPlans.map((p) => (
+          <div class="card">
+            <div class="card__body">
+              <div class="card__meta">
+                <span class="badge">{p.target}</span>
+              </div>
+              <h3 class="card__title">{p.title}</h3>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

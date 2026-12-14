@@ -26,7 +26,7 @@ import { site } from '../site.config.js';
         {site.line && <ContactCard brand="line" href={site.line} title="LINE" desc="加我好友 直接聊聊" />}
         <ContactCard brand="youtube" href={site.social.youtube} title="YouTube" desc="看我的教學影片" />
         {site.email && (
-          <ContactCard brand="email" href={`mailto:${site.email}`} title="Email" desc="合作請寄 email" />
+          <ContactCard brand="email" title="Email" desc={site.email} />
         )}
       </div>
 

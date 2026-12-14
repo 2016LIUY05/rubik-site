@@ -1,86 +1,237 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import LessonCard from '../../components/LessonCard.astro';
 import { getCollection } from 'astro:content';
-import { speedGoals } from '../../data/speed-goals.js';
+import { wcaLessons, otherFamilies } from '../../data/lesson-sections.js';
 
 const allLessons = (await getCollection('lessons'))
   .filter((l) => !l.data.draft)
-  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+  .sort((a, b) => a.data.order - b.data.order);
 
-// 兩大類：探索（各式方塊教學）／速解（目標導向）
-const exploreLessons = allLessons.filter((l) => l.data.track !== '速解');
-const speedLessons = allLessons.filter((l) => l.data.track === '速解');
+const lessonsOf = (cube, series) =>
+  allLessons.filter((l) => l.data.cube === cube && l.data.series === series);
 
-const levels = ['全部', '初階', '中階', '進階'];
+const thumbOf = (lesson) => `https://i.ytimg.com/vi/${lesson.data.youtube}/hqdefault.jpg`;
+
+// 搜尋索引（前端用）
+const searchIndex = allLessons.map((l) => ({
+  slug: l.slug,
+  title: l.data.title,
+  desc: l.data.description,
+  cube: l.data.cube,
+  series: l.data.series,
+  level: l.data.level,
+}));
+
+// WCA：方塊 → 難度 → 系列
+const wcaSeries = wcaLessons.flatMap((c) =>
+  c.levels.flatMap((lv) =>
+    lv.series.map((s) => ({
+      key: `WCA::${c.cube}::${lv.level}::${s}`,
+      label: `${c.cube} · ${lv.level}`,
+      cube: c.cube,
+      series: s,
+    }))
+  )
+);
+
+// 其他：家族 → 方塊 → 系列
+const otherSeries = otherFamilies.flatMap((f) =>
+  f.cubes.flatMap((c) =>
+    c.series.map((s) => ({
+      key: `OTHER::${f.family}::${c.cube}::${s}`,
+      label: `${f.family} · ${c.cube}`,
+      cube: c.cube,
+      series: s,
+    }))
+  )
+);
+
+const allSeries = [...wcaSeries, ...otherSeries];
+const seriesWithContent = allSeries.filter((x) => lessonsOf(x.cube, x.series).length > 0);
+
+const wcaHasContent = (c) =>
+  c.levels.some((lv) => lv.series.some((s) => lessonsOf(c.cube, s).length > 0));
+const otherHasContent = (f) =>
+  f.cubes.some((c) => c.series.some((s) => lessonsOf(c.cube, s).length > 0));
 ---
 
 <BaseLayout title="免費教學">
   <section class="page-head">
     <div class="container">
       <h1>免費教學</h1>
-      <p>分兩大類：想探索各種方塊，或想專攻速解。每一支影片都附上文字重點。</p>
+      <p>WCA 比賽項目依難度分類；其他方塊依家族分類。每支影片都附上文字重點。</p>
+      <div class="lesson-search">
+        <input
+          id="lesson-search"
+          type="search"
+          placeholder="搜尋教學（例如：斜轉、parity、第一層）"
+          autocomplete="off"
+          aria-label="搜尋教學"
+        />
+        <div id="lesson-search-results" class="search-results" hidden></div>
+      </div>
     </div>
   </section>
 
   <section class="section">
     <div class="container">
-      <div class="section__head">
-        <span class="section__kicker">各式方塊教學</span>
-        <h2 class="section__title">想探索哪一顆方塊？</h2>
-        <p class="section__sub">
-          適合想認識各種方塊、輕鬆玩的人。可以先看<a href="/cubes/">方塊圖鑑</a>再挑。
-        </p>
-      </div>
+      <div class="lessons-layout">
+        <aside class="lessons-sidebar" id="lessons-sidebar">
+          <details class="ls-family" open>
+            <summary class="ls-family__head">WCA 比賽項目</summary>
+            <div class="ls-family__body">
+              {wcaLessons.map((c) => (
+                <details class="ls-cube" open={wcaHasContent(c)}>
+                  <summary class="ls-cube__head">{c.cube}</summary>
+                  <div class="ls-cube__body">
+                    {c.levels
+                      .filter((lv) => lv.series.length > 0)
+                      .map((lv) => (
+                        <div class="ls-level">
+                          <div class="ls-level__label">{lv.level}</div>
+                          {lv.series.map((s) => {
+                            const k = `WCA::${c.cube}::${lv.level}::${s}`;
+                            return (
+                              <button class="ls-series" type="button" data-key={k}>
+                                <span>{s}</span>
+                                <span class="ls-series__count">{lessonsOf(c.cube, s).length}</span>
+                              </button>
+                            );
+                          })}
+                        </div>
+                      ))}
+                    {!wcaHasContent(c) && (
+                      <div class="ls-cube-empty">
+                        <span>尚未有影片</span>
+                        <span class="ls-cube-empty__soon">即將推出</span>
+                      </div>
+                    )}
+                  </div>
+                </details>
+              ))}
+            </div>
+          </details>
 
-      <div class="filters" id="filters">
-        {levels.map((lv) => (
-          <button class={lv === '全部' ? 'filter active' : 'filter'} type="button" data-level={lv}>
-            {lv}
-          </button>
-        ))}
-      </div>
+          <details class="ls-family" open>
+            <summary class="ls-family__head">其他方塊</summary>
+            <div class="ls-family__body">
+              {otherFamilies.map((f) => (
+                <details class="ls-cube" open={otherHasContent(f)}>
+                  <summary class="ls-cube__head">{f.family}</summary>
+                  <div class="ls-cube__body">
+                    {f.cubes.map((c) =>
+                      c.series.length > 0 ? (
+                        <details class="ls-cube" open>
+                          <summary class="ls-cube__head">{c.cube}</summary>
+                          <div class="ls-cube__body">
+                            {c.series.map((s) => {
+                              const k = `OTHER::${f.family}::${c.cube}::${s}`;
+                              return (
+                                <button class="ls-series" type="button" data-key={k}>
+                                  <span>{s}</span>
+                                  <span class="ls-series__count">{lessonsOf(c.cube, s).length}</span>
+                                </button>
+                              );
+                            })}
+                          </div>
+                        </details>
+                      ) : (
+                        <div class="ls-cube-empty">
+                          <span>{c.cube}</span>
+                          <span class="ls-cube-empty__soon">即將推出</span>
+                        </div>
+                      )
+                    )}
+                  </div>
+                </details>
+              ))}
+            </div>
+          </details>
+        </aside>
 
-      <div class="grid grid--3" id="lesson-grid">
-        {exploreLessons.map((lesson) => (
-          <div class="lesson-item" data-level={lesson.data.level}>
-            <LessonCard lesson={lesson} />
-          </div>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <section class="section section--alt">
-    <div class="container">
-      <div class="section__head">
-        <span class="section__kicker">速解系列</span>
-        <h2 class="section__title">目標導向，一個主題一個主題練</h2>
-        <p class="section__sub">
-          適合能自我監督、願意大量練習的人。選一個目標，從這裡開始。
-        </p>
-      </div>
-
-      <div class="grid grid--2">
-        {speedGoals.map((g) => (
-          <div class="card">
-            <div class="card__body">
-              <div class="card__meta">
-                <span class="badge">3x3 速解</span>
-                <span class="badge">即將推出</span>
-              </div>
-              <h3 class="card__title">{g.label}</h3>
-              <p class="card__desc">{g.desc}</p>
+        <div class="lessons-main">
+          <div class="ls-panel active" data-panel="__overview__">
+            <div class="ov-head">
+              <h2 class="ov-title">選一個系列開始學</h2>
+              <p class="ov-sub">共 {seriesWithContent.length} 個系列、{allLessons.length} 支影片</p>
+            </div>
+            <div class="ov-grid">
+              {seriesWithContent.map((x) => {
+                const list = lessonsOf(x.cube, x.series);
+                return (
+                  <button class="ov-card" type="button" data-goto={x.key}>
+                    <span
+                      class="ov-card__thumb"
+                      style={`background-image:url('${thumbOf(list[0])}')`}
+                    ></span>
+                    <span class="ov-card__body">
+                      <span class="ov-card__label">{x.label}</span>
+                      <span class="ov-card__title">{x.series}</span>
+                      <span class="ov-card__meta">{list.length} 支影片</span>
+                    </span>
+                  </button>
+                );
+              })}
             </div>
           </div>
-        ))}
-      </div>
 
-      {speedLessons.length > 0 && (
-        <div class="grid grid--3" style="margin-top:24px;">
-          {speedLessons.map((lesson) => <LessonCard lesson={lesson} />)}
+          {allSeries.map((x) => {
+            const list = lessonsOf(x.cube, x.series);
+            return (
+              <div class="ls-panel" data-panel={x.key}>
+                {list.length > 0 ? (
+                  <>
+                    <button class="pl-back" type="button" data-goto="__overview__">← 回總覽</button>
+                    <div class="pl-hero">
+                      <a
+                        class="pl-hero__cover"
+                        href={`/lessons/${list[0].slug}/`}
+                        style={`background-image:url('${thumbOf(list[0])}')`}
+                        aria-label={list[0].data.title}
+                      ></a>
+                      <div class="pl-hero__body">
+                        <span class="section__kicker">{x.label}</span>
+                        <h2 class="pl-hero__title">{x.series}</h2>
+                        <p class="pl-hero__sub">共 {list.length} 支影片 · 照順序看</p>
+                        <a class="btn btn-primary" href={`/lessons/${list[0].slug}/`}>從第 1 支開始看</a>
+                      </div>
+                    </div>
+
+                    <ol class="pl-list">
+                      {list.map((lesson, i) => (
+                        <li>
+                          <a class="pl-item" href={`/lessons/${lesson.slug}/`}>
+                            <span class="pl-item__num">{i + 1}</span>
+                            <span
+                              class="pl-item__thumb"
+                              style={`background-image:url('${thumbOf(lesson)}')`}
+                            ></span>
+                            <span class="pl-item__body">
+                              <span class="pl-item__title">{lesson.data.title}</span>
+                              <span class="pl-item__desc">{lesson.data.description}</span>
+                            </span>
+                            <span class="pl-item__play" aria-hidden="true">▶</span>
+                          </a>
+                        </li>
+                      ))}
+                    </ol>
+                  </>
+                ) : (
+                  <>
+                    <button class="pl-back" type="button" data-goto="__overview__">← 回總覽</button>
+                    <div class="ls-panel__head">
+                      <span class="section__kicker">{x.label}</span>
+                      <h2 class="ls-panel__title">{x.series}</h2>
+                      <p class="ls-panel__sub">即將推出</p>
+                    </div>
+                    <div class="pl-empty">🎬 這個系列正在製作中，敬請期待</div>
+                  </>
+                )}
+              </div>
+            );
+          })}
         </div>
-      )}
+      </div>
     </div>
   </section>
 
@@ -88,24 +239,96 @@ const levels = ['全部', '初階', '中階', '進階'];
     <div class="container">
       <div class="cta">
         <h2>影片看完了，還是不會轉？</h2>
-        <p>文字與影片能幫你入門，但每個人的卡點不同。一對一指導能讓你在最短時間內突破。</p>
+        <p>歡迎私訊我問問題或是找我上課。</p>
         <a class="btn btn-primary" href="/courses/">預約課程</a>
       </div>
     </div>
   </section>
 </BaseLayout>
 
+<script type="application/json" id="lesson-search-data" set:html={JSON.stringify(searchIndex)}></script>
+
 <script>
-  const filters = document.getElementById('filters');
-  const items = document.querySelectorAll('#lesson-grid .lesson-item');
-  filters?.addEventListener('click', (e) => {
-    const btn = e.target.closest('.filter');
-    if (!btn) return;
-    filters.querySelectorAll('.filter').forEach((b) => b.classList.remove('active'));
-    btn.classList.add('active');
-    const level = btn.dataset.level;
-    items.forEach((it) => {
-      it.style.display = level === '全部' || it.dataset.level === level ? '' : 'none';
+  const sidebar = document.getElementById('lessons-sidebar');
+  const panels = document.querySelectorAll('.ls-panel');
+
+  const show = (k) => {
+    panels.forEach((p) => p.classList.toggle('active', p.dataset.panel === k));
+    sidebar?.querySelectorAll('.ls-series').forEach((b) => {
+      b.classList.toggle('active', b.dataset.key === k);
     });
+  };
+
+  sidebar?.addEventListener('click', (e) => {
+    const btn = e.target.closest('.ls-series');
+    if (!btn) return;
+    show(btn.dataset.key);
+  });
+
+  document.querySelectorAll('[data-goto]').forEach((el) => {
+    el.addEventListener('click', () => show(el.dataset.goto));
+  });
+
+  // ---- 搜尋 ----
+  const searchInput = document.getElementById('lesson-search');
+  const searchResults = document.getElementById('lesson-search-results');
+  const searchData = JSON.parse(document.getElementById('lesson-search-data')?.textContent || '[]');
+
+  const renderHits = (hits) => {
+    searchResults.innerHTML = '';
+    if (hits.length === 0) {
+      const empty = document.createElement('div');
+      empty.className = 'search-empty';
+      empty.textContent = '找不到符合的教學';
+      searchResults.appendChild(empty);
+      return;
+    }
+    hits.forEach((h) => {
+      const a = document.createElement('a');
+      a.className = 'search-hit';
+      a.href = `/lessons/${h.slug}/`;
+
+      const t = document.createElement('span');
+      t.className = 'search-hit__title';
+      t.textContent = h.title;
+
+      const m = document.createElement('span');
+      m.className = 'search-hit__meta';
+      m.textContent = [h.cube, h.series, h.level].filter(Boolean).join(' · ');
+
+      a.append(t, m);
+      searchResults.appendChild(a);
+    });
+  };
+
+  searchInput?.addEventListener('input', () => {
+    const q = searchInput.value.trim().toLowerCase();
+    if (!q) {
+      searchResults.hidden = true;
+      searchResults.innerHTML = '';
+      return;
+    }
+    const hits = searchData
+      .filter((h) =>
+        [h.title, h.desc, h.cube, h.series, h.level].some(
+          (v) => typeof v === 'string' && v.toLowerCase().includes(q)
+        )
+      )
+      .slice(0, 8);
+    renderHits(hits);
+    searchResults.hidden = false;
+  });
+
+  searchInput?.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      searchResults.hidden = true;
+      searchInput.blur();
+    }
+  });
+
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('.lesson-search')) {
+      searchResults.hidden = true;
+    }
   });
 </script>

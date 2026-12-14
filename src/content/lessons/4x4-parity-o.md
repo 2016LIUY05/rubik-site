@@ -3,8 +3,10 @@ title: "4x4 PLL Parity：O 形"
 description: "4x4 的 PLL Parity——O 形。會 RUR'U' 就能理解這條公式。"
 date: "2026-04-17"
 youtube: "0_1nFo4UsB4"
-level: "中階"
-category: "4x4 Parity"
+level: "高級"
+cube: "4x4"
+series: "PLL Parity公式集"
+order: 1
 tags: ["4x4", "PLL Parity", "特殊狀況"]
 ---
 

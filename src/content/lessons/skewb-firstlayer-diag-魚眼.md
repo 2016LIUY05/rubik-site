@@ -3,8 +3,10 @@ title: "斜轉第一層：鄰角系列｜魚眼"
 description: "斜轉第一層鄰角系列的一個分類，有5個狀況。"
 date: "2026-12-02"
 youtube: "Xv3UWOBjAtg"
-level: "進階"
-category: "斜轉第一層"
+level: "高級"
+cube: "斜轉"
+series: "第一層"
+order: 3
 tags: ["斜轉", "Skewb", "第一層", "鄰角系列"]
 ---
 

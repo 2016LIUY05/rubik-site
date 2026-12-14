@@ -3,8 +3,10 @@ title: "斜轉入門（三）：第三步，解頂層"
 description: "斜轉入門三部曲的最後一支：解頂層，完成你的第一顆斜轉。"
 date: "2024-09-16"
 youtube: "H0PuCm4xFm8"
-level: "初階"
-category: "斜轉入門"
+level: "入門"
+cube: "斜轉"
+series: "斜轉入門"
+order: 3
 tags: ["斜轉", "Skewb", "入門", "頂層"]
 ---
 

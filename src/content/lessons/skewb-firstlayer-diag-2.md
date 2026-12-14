@@ -3,8 +3,10 @@ title: "斜轉第一層：對角系列｜兩逆"
 description: "斜轉第一層對角系列的另一個 Case：兩逆。學會判斷與對應手法。"
 date: "2026-11-03"
 youtube: "L-jzIEHF9LE"
-level: "進階"
-category: "斜轉第一層"
+level: "高級"
+cube: "斜轉"
+series: "第一層"
+order: 2
 tags: ["斜轉", "Skewb", "第一層", "對角系列"]
 ---
 

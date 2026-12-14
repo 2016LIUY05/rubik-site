@@ -3,8 +3,10 @@ title: "4x4 PLL Parity：Opp 對邊換"
 description: "4x4 的 PLL Parity——對邊換（Opp）。初學四階一定要會的基本公式。"
 date: "2026-04-13"
 youtube: "5V_JpAFVIKc"
-level: "中階"
-category: "4x4 Parity"
+level: "高級"
+cube: "4x4"
+series: "PLL Parity公式集"
+order: 2
 tags: ["4x4", "PLL Parity", "特殊狀況"]
 ---
 

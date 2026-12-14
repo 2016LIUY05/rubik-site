@@ -1,19 +1,19 @@
 ---
 interface Props {
   brand: 'ig' | 'messenger' | 'line' | 'youtube' | 'email';
-  href: string;
+  href?: string;
   title: string;
   desc?: string;
 }
 
 const { brand, href, title, desc } = Astro.props;
+const Tag = href ? 'a' : 'div';
+const linkAttrs = href
+  ? { href, ...(href.startsWith('mailto:') ? {} : { target: '_blank', rel: 'noopener' }) }
+  : {};
 ---
 
-<a
-  class={`contact-card contact-card--${brand}`}
-  href={href}
-  {...(href.startsWith('mailto:') ? {} : { target: '_blank', rel: 'noopener' })}
->
+<Tag class={`contact-card contact-card--${brand}`} {...linkAttrs}>
   <span class="contact-card__icon">
     {brand === 'ig' && (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -50,4 +50,4 @@ const { brand, href, title, desc } = Astro.props;
     <span class="contact-card__title">{title}</span>
     {desc && <span class="contact-card__desc">{desc}</span>}
   </span>
-</a>
+</Tag>
